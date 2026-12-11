@@ -14,6 +14,15 @@
     <h1 id="title">Logs des tentatives<span>.</span></h1>
     <p class="subtitle">Retrouve la dernière étape enregistrée avant une interruption.</p>
     <p class="notice">Le site conserve les étapes visibles et les erreurs JavaScript. Un arrêt brutal peut empêcher la dernière sauvegarde. Ce journal ne contient pas de trace noyau et ne peut pas garantir la cause d’un kernel panic.</p>
+    <section aria-labelledby="nexus-status-guide" class="notice">
+      <h2 id="nexus-status-guide">Comprendre les états de test</h2>
+      <dl>
+        <dt><strong>Tentative en cours</strong></dt><dd>Une action est signalée par le navigateur ; aucun résultat final n'est établi.</dd>
+        <dt><strong>Échec signalé</strong></dt><dd>Le testeur a constaté une erreur ou une interruption.</dd>
+        <dt><strong>Activation non confirmée</strong></dt><dd>Les informations disponibles ne prouvent pas que le HEN fonctionne.</dd>
+      </dl>
+      <p>Le message « HEN déjà chargé » est une observation à consigner, et non une preuve de réussite. Note le texte exact du message et le résultat réellement observé sur la console. Ne multiplie pas les essais après une erreur.</p>
+    </section>
     <div class="actions"><a class="button" href="../modules/goldhen/g2all/index.html?v=0.4.3-2">Page GoldHEN</a><a class="button" href="../index.html">Retour à NEXUSHEN</a><button id="refresh" type="button">Actualiser le journal</button></div>
   </section>
   <p id="storage-status" class="storage" role="status" aria-live="polite"></p>
@@ -29,7 +38,7 @@
       <form id="report-form">
         <h3>Compléter avec ton observation</h3><p class="hint">Ce résultat est ta déclaration, conservée séparément des événements du navigateur.</p>
         <label for="outcome">Qu’as-tu constaté sur la PS4 ?</label>
-        <select id="outcome"><option value="unknown">Non déterminé</option><option value="goldhen_confirmed">GoldHEN confirmé sur console</option><option value="power_off_reported">Extinction signalée</option><option value="freeze_reported">Blocage signalé</option><option value="error_reported">Erreur affichée</option></select>
+        <select id="outcome"><option value="unknown">Activation non confirmée</option><option value="goldhen_confirmed">GoldHEN confirmé sur console</option><option value="power_off_reported">Extinction signalée</option><option value="freeze_reported">Blocage signalé</option><option value="error_reported">Erreur affichée / échec signalé</option></select>
         <label for="note">Précisions utiles (facultatif)</label><textarea id="note" rows="3" maxlength="1200" placeholder="Dernier écran, message exact, modèle de PS4…"></textarea>
         <button class="button" type="submit">Enregistrer mon observation</button><p id="report-status" class="hint" role="status" aria-live="polite"></p>
       </form>
