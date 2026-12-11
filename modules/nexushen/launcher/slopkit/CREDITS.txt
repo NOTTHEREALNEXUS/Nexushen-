@@ -1,0 +1,16 @@
+Chargeur afterglow / slopkit
+============================
+
+Cette copie du chargeur est reprise du module GoldHEN de ce site :
+
+  modules/goldhen/g2all/slopkit/
+
+Les fichiers et le correctif `patches/1402.bin` conservent leurs octets et
+leurs crédits d'origine. Licence et mentions tierces :
+
+  ../../../goldhen/GPL-3.0.txt
+  ../../../goldhen/THIRD_PARTY.txt
+
+Seuls les textes affichés par `jb.js` (chargé / échec / déjà chargé) et le
+nom du journal dans `observer.js` ont été adaptés à NEXUSHEN. La chaîne
+d'exploitation et le chargeur de payload ne sont pas modifiés.

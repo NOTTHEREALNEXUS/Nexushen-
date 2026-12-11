@@ -86,7 +86,7 @@
       if (!urlApi || !urlApi.createObjectURL || !win.Blob) { throw new Error('Download unavailable'); }
       if (downloadUrl) { urlApi.revokeObjectURL(downloadUrl); }
       downloadUrl = urlApi.createObjectURL(new win.Blob([text], {type:'application/json'}));
-      anchor = doc.createElement('a'); anchor.href = downloadUrl; anchor.download = 'NEXUSHEN-projet-0.1-' + new Date().toISOString().slice(0, 10) + '.json';
+      anchor = doc.createElement('a'); anchor.href = downloadUrl; anchor.download = 'NEXUSHEN-projet-0.5.2-' + new Date().toISOString().slice(0, 10) + '.json';
       doc.body.appendChild(anchor); anchor.click(); doc.body.removeChild(anchor);
       status('save-status', 'Export préparé. Le JSON est aussi disponible ci-dessous si le téléchargement n’est pas pris en charge.');
     } catch (ignoreDownload) { status('save-status', 'Copie le JSON ci-dessous pour conserver le dossier sur ton appareil.'); }

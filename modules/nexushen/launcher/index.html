@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>NEXUSHEN — Lancer le HEN</title>
+  <link rel="stylesheet" href="../../goldhen/module.css">
+  <style>
+    :root{color-scheme:dark}
+    .brand span{color:#c1a0ff}
+    .tag,.badges span{border-color:#58476d;color:#d3c3ec}
+    .hero{background:#1b142b;border-color:#534164;border-top-color:#e8c97b}
+    .eyebrow{color:#e8c97b}
+    .subtitle{color:#cabbde}
+    .status{border-color:#ba91f5;background:#160f24;color:#e1d2fa}
+    .status.error{border-color:#f2b469;color:#f5c88f}
+    a{color:#d0b6ff}
+    .primary{background:#e8c97b;color:#21180b;border-color:#e8c97b}
+    button{background:#302043;border-color:#72538f}
+    .badges span{background:#211831}
+    .info-grid>div{background:#191226;border-color:#49375f}
+    .info-grid h2{color:#e8c97b}
+    footer{border-color:#49375f;color:#c2b3d6}
+    button:focus,a:focus,.nexus-focus{outline:3px solid #d4b6ff;outline-offset:4px}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="../../../index.html#payloads">NEXUS<span>HEN</span></a><span class="tag">HEN 2.2.0 · NEXUSHEN 0.5.2</span></header>
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">PAYLOAD HEN PERSONNALISÉ</p>
+    <h1 id="title">NEXUSHEN<span class="gold-dot">.</span></h1>
+    <p class="subtitle">Vérifie les fichiers, puis lance le HEN depuis ce site.</p>
+    <div class="badges"><span>PS4 14.02</span><span>736 736 octets</span><span>Menu HTTP 8080 → 8084</span></div>
+    <p id="device-note">Détection du navigateur…</p>
+    <p id="file-status" class="status" role="status" aria-live="polite">Vérification des fichiers en attente…</p>
+    <div class="actions">
+      <button id="launch" type="button" class="primary" disabled>Lancer NEXUSHEN</button>
+      <button id="verify" type="button">Vérifier les fichiers</button>
+      <a class="button" href="../../../diagnostics/index.html">Logs</a>
+      <a class="button" href="../../../index.html#payloads">Retour à NEXUSHEN</a>
+    </div>
+    <noscript><p class="status error">Active JavaScript pour vérifier les fichiers et lancer le HEN.</p></noscript>
+  </section>
+  <section class="info-grid">
+    <div><h2>Avant de lancer</h2><p>Garde la PS4 connectée à Internet. Redémarre la console pour repartir d'un kernel propre et ne charge pas ce HEN par-dessus GoldHEN. Le payload est prévu pour le firmware 14.02.</p></div>
+    <div><h2>Après le lancement</h2><p>Attends les notifications <strong>HEN 2.2.0 BETA</strong> et <strong>NEXUSHEN 0.5.2</strong>, puis ouvre <code>http://IP_DE_LA_PS4:8080/</code>. Le FTP d'origine reste disponible sur le port 2121.</p></div>
+  </section>
+  <footer>
+    <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2.</p>
+    <p>La vérification compare la taille et l'empreinte des fichiers servis par ce site. Elle ne prouve ni la provenance ni la compatibilité avec une console donnée. Aucun test sur console physique n'a été effectué dans cet environnement.</p>
+    <p id="controller-status"></p>
+  </footer>
+</main>
+<script src="../../goldhen/integrity.js"></script>
+<script src="gate.js?v=0.5.2"></script>
+<script src="journal.js?v=0.5.2"></script>
+<script src="landing.js?v=0.5.2"></script>
+<script src="../../goldhen/controller.js"></script>
+</body>
+</html>

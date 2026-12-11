@@ -11,9 +11,9 @@
   function object(x) { return x && typeof x === 'object' && !Array.isArray(x); }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function str(v, max, label) { if (typeof v !== 'string' || v.length > max) { fail(label + ' invalide.'); } return v; }
-  function blank() { return {name:'NEXUSHEN', version:'0.1-dev', declaredFirmware:'14.02', nativePayload:'not-built', origin:'', notes:'', files:[]}; }
+  function blank() { return {name:'NEXUSHEN', version:'0.5.2', declaredFirmware:'14.02', nativePayload:'built', origin:'', notes:'', files:[]}; }
   function clean(input) {
-    if (!object(input) || input.name !== 'NEXUSHEN' || input.version !== '0.1-dev' || input.declaredFirmware !== '14.02' || input.nativePayload !== 'not-built') { fail('Identité du projet non reconnue.'); }
+    if (!object(input) || input.name !== 'NEXUSHEN' || (input.version !== '0.1-dev' && input.version !== '0.5.2') || input.declaredFirmware !== '14.02' || (input.nativePayload !== 'not-built' && input.nativePayload !== 'built')) { fail('Identité du projet non reconnue.'); }
     var state = blank(), i, f, size;
     state.origin = str(input.origin, 1000, 'Origine des fichiers');
     state.notes = str(input.notes, 6000, 'Notes');

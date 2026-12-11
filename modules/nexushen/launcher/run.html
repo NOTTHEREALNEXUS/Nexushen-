@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin"><title>NEXUSHEN — Lancement du HEN</title>
+  <link rel="stylesheet" href="../../goldhen/module.css">
+  <style>:root{color-scheme:dark}.brand span{color:#c1a0ff}.tag,.badges span{border-color:#58476d;color:#d3c3ec}.hero{background:#1b142b;border-color:#534164;border-top-color:#e8c97b}.eyebrow{color:#e8c97b}.status{border-color:#ba91f5;background:#160f24;color:#e1d2fa}.status.error{border-color:#f2b469;color:#f5c88f}a{color:#d0b6ff}.primary{background:#e8c97b;color:#21180b;border-color:#e8c97b}button{background:#302043;border-color:#72538f}button:focus,a:focus,.nexus-focus{outline:3px solid #d4b6ff;outline-offset:4px}.muted,footer{color:#c2b3d6}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main class="run-shell">
+  <header><span class="brand">NEXUS<span>HEN</span></span><span class="tag">HEN 2.2.0 · NEXUSHEN 0.5.2</span></header>
+  <section class="hero">
+    <p class="eyebrow">RÉSULTAT DU CHARGEUR</p><h1>NEXUSHEN<span class="gold-dot">.</span></h1>
+    <p id="msgs" class="status" role="status">Vérification de la demande de lancement.</p>
+    <div id="state" class="muted"></div><pre id="out"></pre>
+    <p class="muted">Le résultat ci-dessus provient du chargeur. Confirme l'activation sur la PS4 et attends la notification NEXUSHEN.</p>
+    <p id="log-note" class="muted">Journal : initialisation.</p>
+    <button id="show-run-report" type="button" hidden>Afficher le rapport temporaire</button>
+    <div id="run-report" hidden><label for="run-report-json">Copie ce rapport avant de quitter la page.</label><textarea id="run-report-json" rows="9" readonly spellcheck="false" style="display:block;width:100%;margin:12px 0;background:#0a121e;color:#edf3fc;padding:14px;border:1px solid #425571;font:14px/1.5 monospace"></textarea></div>
+    <div class="actions"><a id="open-run-logs" class="button" href="../../../diagnostics/index.html">Logs</a><a class="button" href="../../../index.html#payloads">Retour à NEXUSHEN</a><a class="button" href="index.html?v=0.5.2">Page NEXUSHEN</a></div>
+  </section>
+  <footer><p>Attends le résultat avant de revenir au menu. Si la console s'éteint ou se bloque, le site ne peut pas confirmer l'état du HEN. Ne charge pas un autre HEN par-dessus : redémarre la console pour repartir d'un kernel propre.</p></footer>
+</main>
+<script src="gate.js?v=0.5.2"></script><script src="journal.js?v=0.5.2"></script><script src="observer.js?v=0.5.2"></script><script src="runner.js?v=0.5.2"></script>
+</body>
+</html>
