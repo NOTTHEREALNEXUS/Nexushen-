@@ -19,8 +19,8 @@
     },
     {
       "path": "gate.js",
-      "size": 2294,
-      "sha256": "b42a9b3772ef16d82e49c5db97eb93f938a55f72c756306b7f8f7b4ffcb6acf9"
+      "size": 2723,
+      "sha256": "e44b8317e1648d3cd31ba74c7c4d875c8fda73eeb6f2d56d447a9cf91351a1c6"
     },
     {
       "path": "journal.js",
@@ -49,8 +49,8 @@
     },
     {
       "path": "slopkit/jb.js",
-      "size": 31565,
-      "sha256": "52fdbcc35032cf9707f01ebabf98c7a7def53e8d9f313806fe0df1d3e90140f6"
+      "size": 31817,
+      "sha256": "6230ac5f671dd2203eae9e631ef2de72d3fb72aca877d6642f800a32b0141293"
     },
     {
       "path": "slopkit/mem.js",

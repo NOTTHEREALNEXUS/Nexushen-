@@ -111,7 +111,10 @@ const FROM_LANDING = (function () {
     const here = location.pathname.replace(/[^/]*$/, "");
     if (cameFrom !== here) return false;
     const file = r.pathname.slice(cameFrom.length);
-    return file === "" || file === "index.html";
+    /* essai.html : poste d'essai du lanceur NEXUSHEN. Meme dossier, meme
+       origine, intention armee par un clic : il sert de page de depart au
+       meme titre que index.html, sinon la sonde renvoie l'essai chez lui. */
+    return file === "" || file === "index.html" || file === "essai.html";
   } catch (e) {
     return false;
   }

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>NEXUSHEN — poste d'essai</title>
+  <link rel="stylesheet" href="../../goldhen/module.css">
+  <style>
+    :root{color-scheme:dark}
+    .brand span{color:#ffb4a0}
+    .hero{background:#241417;border-color:#6b3a34;border-top-color:#ff8a6b}
+    .eyebrow{color:#ff9b7d}
+    .subtitle{color:#e6c3ba}
+    .status{border-color:#ba91f5;background:#160f24;color:#e1d2fa}
+    .status.error{border-color:#f2b469;color:#f5c88f}
+    .status.warn{border-color:#ff8a6b;background:#2a1512;color:#ffd0c2}
+    .danger{background:#c0492f;border-color:#ff8a6b;color:#fff}
+    a{color:#ffc0a8}
+    button{background:#3a2222;border-color:#8c4b3c}
+    .info-grid>div{background:#221417;border-color:#5c3630}
+    .info-grid h2{color:#ffb4a0}
+    footer{border-color:#5c3630;color:#d9b6ad}
+    code{color:#ffd9cb}
+    ol.steps{padding-left:22px;line-height:1.75}
+    button:focus,a:focus{outline:3px solid #ffb4a0;outline-offset:3px}
+  </style>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="index.html?v=0.5.2">NEXUS<span>HEN</span></a><span class="tag">POSTE D'ESSAI</span></header>
+
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">ESSAI CONTRÔLÉ — PS4 14.02</p>
+    <h1 id="title">Poste d'essai<span class="gold-dot">.</span></h1>
+    <p class="subtitle">Le lancement public est désactivé. Cette page le rouvre pour un seul essai à la fois, avec vérification des 14 fichiers.</p>
+
+    <p class="status warn" role="alert"><strong>Risque réel.</strong> Sur PS4 14.02, ce payload a provoqué un kernel panic et des erreurs de mémoire. Un essai par redémarrage complet : après un panic, coupe l'alimentation, ne relance pas le navigateur. La console peut rester instable.</p>
+
+    <p id="device-note">Détection du navigateur…</p>
+    <p id="file-status" class="status" role="status" aria-live="polite">Vérification des fichiers en attente…</p>
+
+    <div class="actions">
+      <button id="verify" type="button">Vérifier les fichiers</button>
+      <button id="launch" type="button" class="danger" disabled>Lancer l'essai</button>
+      <a class="button" href="index.html?v=0.5.2">Retour à la fiche</a>
+      <a class="button" href="../../../diagnostics/index.html">Logs</a>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div>
+      <h2>Avant de lancer</h2>
+      <ol class="steps">
+        <li>Clé USB en FAT32, avec un seul fichier <code>hen.ini</code> à la racine.</li>
+        <li>Redémarre complètement la PS4 (pas de veille).</li>
+        <li>Ouvre cette page dans le navigateur de la PS4 et vérifie les fichiers.</li>
+        <li>Lance, puis note la dernière notification affichée avant le problème.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Ce que la page ne fait pas</h2>
+      <p>Elle ne modifie pas le payload et ne contourne pas la vérification : elle arme simplement une intention de lancement, comme le faisait le bouton public. Le reste de la chaîne est identique.</p>
+      <p class="muted">Payload : <code>nexushen.bin</code>, 736 736 octets. Empreinte vérifiée avant chaque essai.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Le journal de la tentative est écrit dans <a href="../../../diagnostics/index.html">diagnostics</a>. Si la console s'éteint, le site ne peut rien enregistrer : note le message de tes yeux.</p>
+  </footer>
+</main>
+
+<script src="../../goldhen/integrity.js"></script>
+<script src="gate.js?v=0.5.2"></script>
+<script>
+(function (win) {
+  'use strict';
+  var doc = win.document, C = win.NexusCore, G = win.NexusHenGate;
+  var verify = doc.getElementById('verify'), launch = doc.getElementById('launch');
+  var status = doc.getElementById('file-status'), note = doc.getElementById('device-note');
+  var actual = G && typeof G.firmware === 'function' ? G.firmware(win.navigator.userAgent) : '';
+  var ready = false, busy = false, generation = 0, total = 0;
+
+  if (note) {
+    note.textContent = actual === '14.02'
+      ? 'PS4 14.02 détectée. Vérifie les fichiers, puis lance un essai.'
+      : (actual ? 'Firmware détecté : ' + actual + '. Le lancement d’essai est réservé à la 14.02.'
+        : 'Consultation hors PS4 : la vérification fonctionne, le lancement non.');
+  }
+
+  function setStatus(message, kind) {
+    status.textContent = message;
+    status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function get(url, binary, done) {
+    var xhr = new win.XMLHttpRequest();
+    xhr.onload = function () {
+      if (xhr.status !== 200) { done('HTTP ' + xhr.status + ' : ' + url); return; }
+      done(null, binary ? xhr.response : xhr.responseText);
+    };
+    xhr.onerror = function () { done('Lecture impossible : ' + url); };
+    xhr.ontimeout = function () { done('Délai dépassé : ' + url); };
+    xhr.open('GET', url + '?essai=' + new Date().getTime(), true);
+    xhr.timeout = 45000;
+    if (binary) { xhr.responseType = 'arraybuffer'; }
+    xhr.send(null);
+  }
+
+  function check() {
+    if (busy) { return; }
+    busy = true; ready = false; launch.disabled = true; verify.disabled = true;
+    var job = ++generation;
+    if (!C || !G || !win.XMLHttpRequest || !win.Uint8Array) {
+      setStatus('Vérification indisponible dans ce navigateur.', 'error'); busy = false; verify.disabled = false; return;
+    }
+    setStatus('Lecture de la liste des fichiers.', '');
+    get('assets.json', false, function (err, raw) {
+      if (job !== generation) { return; }
+      if (err) { setStatus(err, 'error'); busy = false; verify.disabled = false; return; }
+      var manifest;
+      try {
+        manifest = JSON.parse(raw);
+        if (manifest.format !== 'nexushen-local-hen-assets' || manifest.firmware !== '14.02'
+            || !Array.isArray(manifest.files) || !manifest.files.length) { throw new Error('Liste invalide'); }
+      } catch (e) { setStatus('Liste des fichiers invalide.', 'error'); busy = false; verify.disabled = false; return; }
+
+      total = manifest.files.length;
+      var i = 0;
+      function next() {
+        if (job !== generation) { return; }
+        if (i === total) {
+          ready = true; busy = false; verify.disabled = false;
+          launch.disabled = actual !== '14.02';
+          setStatus(total + ' fichiers vérifiés : tailles et SHA-256 conformes.'
+            + (actual === '14.02' ? ' Essai possible.' : ' Le lancement reste réservé à la PS4 14.02.'), '');
+          return;
+        }
+        var item = manifest.files[i];
+        if (typeof item.path !== 'string' || !/^[A-Za-z0-9_./-]+$/.test(item.path) || /(^|\/)\.\.?($|\/)/.test(item.path)) {
+          setStatus('Référence de fichier invalide.', 'error'); busy = false; verify.disabled = false; return;
+        }
+        setStatus('Vérification ' + (i + 1) + '/' + total + ' — ' + item.path, '');
+        get(item.path, true, function (error, buffer) {
+          if (job !== generation) { return; }
+          if (error) { setStatus(error, 'error'); busy = false; verify.disabled = false; return; }
+          var bytes = new win.Uint8Array(buffer);
+          if (bytes.length !== item.size || C.sha256(bytes) !== item.sha256) {
+            setStatus('Fichier absent, incomplet ou différent : ' + item.path, 'error'); busy = false; verify.disabled = false; return;
+          }
+          i++; win.setTimeout(next, 0);
+        });
+      }
+      next();
+    });
+  }
+
+  verify.addEventListener('click', check, false);
+  launch.addEventListener('click', function () {
+    if (!ready || busy || actual !== '14.02' || launch.disabled) { return; }
+    var attempt = 'essai-' + new Date().getTime();
+    try {
+      win.sessionStorage.setItem(G.armKey, JSON.stringify({
+        version: 1, firmware: actual, createdAt: new Date().getTime(), attemptId: attempt, test: true
+      }));
+    } catch (e) {
+      setStatus('Le navigateur refuse le stockage de session : ' + e.message, 'error');
+      return;
+    }
+    if (win.NexusJournal) {
+      try {
+        win.NexusJournal.start({module: 'nexushen', version: '0.5.2-essai', firmware: actual,
+          userAgent: win.navigator.userAgent, source: 'essai', attemptId: attempt});
+        win.NexusJournal.record(attempt, 'launch_requested', 'Essai contrôlé demandé', 'Page essai.html, 14 fichiers vérifiés.');
+      } catch (ignore) {}
+    }
+    launch.disabled = true;
+    setStatus('Ouverture de la page de chargement.', '');
+    win.location.assign('run.html' + G.query);
+  }, false);
+
+  win.addEventListener('pagehide', function () { generation++; }, false);
+  check();
+}(window));
+</script>
+</body>
+</html>

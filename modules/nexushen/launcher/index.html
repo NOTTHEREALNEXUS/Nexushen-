@@ -40,13 +40,14 @@
       <button id="launch" type="button" class="primary" disabled>Lancement désactivé</button>
       <button id="verify" type="button">Vérifier les fichiers</button>
       <a class="button" href="../../../diagnostics/index.html">Logs</a>
+      <a class="button" href="essai.html?v=0.5.2">Poste d'essai</a>
       <a class="button" href="../../../index.html#payloads">Retour à NEXUSHEN</a>
     </div>
     <noscript><p class="status error">Active JavaScript pour vérifier les fichiers du module.</p></noscript>
   </section>
   <section class="info-grid">
-    <div><h2>Pourquoi c'est fermé</h2><p>Le lancement a été retiré après un essai réel du 12/12/2026 : kernel panic puis erreurs de mémoire sur 14.02. Chaque tentative laisse la console instable. Ne réactive rien ici : la correction se fait dans le payload, pas dans la page.</p></div>
-    <div><h2>À la place</h2><p>Le module GoldHEN du site est inchangé, avec sa propre vérification des fichiers. Si un kernel panic survient, coupe complètement la console et redémarre : ne relance pas le navigateur directement.</p></div>
+    <div><h2>Pourquoi c'est fermé</h2><p>Le lancement a été retiré après un essai réel du 12/12/2026 : kernel panic puis erreurs de mémoire sur 14.02. Chaque tentative laisse la console instable. La correction se fait dans le payload, pas dans la page.</p><p><a href="essai.html?v=0.5.2">Poste d'essai</a> : rouvre le lancement pour un seul essai à la fois, avec les mêmes vérifications. À utiliser seulement si tu acceptes le risque de panic.</p></div>
+    <div><h2>Comment chercher la panne</h2><p>Le poste d'essai se combine avec un <code>hen.ini</code> sur clé USB pour désactiver une couche à la fois (<code>enable_plugins</code>, <code>exploit_fixes</code>, <code>mmap_patches</code>). Un redémarrage complet par essai. Si un kernel panic survient, coupe l'alimentation : ne relance pas le navigateur directement.</p></div>
   </section>
   <footer>
     <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2. Lancement désactivé le 12/12/2026.</p>
