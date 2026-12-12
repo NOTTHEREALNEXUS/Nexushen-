@@ -144,6 +144,7 @@
 
   function syncLaunch() {
     launch.disabled = !(filesOk && chosen && actual === '14.02') || busy;
+    launch.textContent = chosen ? '3. Lancer ' + chosen.id.toUpperCase() : "3. Lancer l'essai";
   }
 
   function buildVariants(list) {
@@ -160,13 +161,13 @@
         var input = doc.createElement('input');
         input.type = 'radio'; input.name = 'variant'; input.id = 'v-' + item.id;
         input.value = item.file; input.disabled = true;
-        input.addEventListener('change', function () {
+        input.onchange = function () {
           chosen = item; verifiedFile = ''; boxNote.textContent = item.note;
           var nodes = box.getElementsByClassName('variant');
           for (var k = 0; k < nodes.length; k++) { nodes[k].className = 'variant'; }
           label.className = 'variant selected';
           syncLaunch();
-        }, false);
+        };
         var title = doc.createElement('b');
         title.textContent = item.label;
         var small = doc.createElement('small');
@@ -211,6 +212,9 @@
         if (i === total) {
           filesOk = true; busy = false; verify.disabled = false;
           buildVariants(manifest.variants); enableRadios();
+          /* V1 preselectionnee : le bouton de lancement devient actif sans clic supplementaire. */
+          var first = box.getElementsByTagName('input')[0];
+          if (first) { first.checked = true; if (first.onchange) { first.onchange(); } }
           setStatus(total + ' fichiers vérifiés : tailles et SHA-256 conformes.'
             + (actual === '14.02' ? ' Chaîne prête, choisis une variante.' : ' Le lancement reste réservé à la PS4 14.02.'), '');
           syncLaunch();
