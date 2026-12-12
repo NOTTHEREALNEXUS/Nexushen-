@@ -9,6 +9,9 @@
   var journal = win.NexusJournal;
   var actual = G && typeof G.firmware === 'function' ? G.firmware(win.navigator.userAgent) : '';
   var VERSION = '0.5.2';
+  /* 2026-12-12 : kernel panic sur 14.02. La verification des fichiers reste
+     disponible, mais le lancement est ferme ici et dans gate.js. */
+  var LOCKED = true;
 
   function journalStart(source) {
     try {
@@ -21,10 +24,8 @@
   }
 
   if (note) {
-    note.textContent = actual === '14.02' ?
-      'Après la vérification, le bouton lancera le HEN sur cette PS4.' :
-      (actual ? 'Firmware détecté : ' + actual + '. Ce payload est prévu pour 14.02 ; le lancement restera désactivé.' :
-        'Consultation sur PC ou téléphone. Pour lancer le HEN, ouvre cette page depuis la PS4 en 14.02.');
+    note.textContent = 'Lancement désactivé : le payload provoque un kernel panic sur PS4 14.02.'
+      + (actual ? ' Firmware détecté : ' + actual + '.' : '');
   }
 
   function setStatus(message, error) {
@@ -63,12 +64,12 @@
       journalCall('record', [failedCheck, 'verification_error', 'Vérification des fichiers interrompue', err.message]);
       journalCall('finish', [failedCheck, 'browser_error']);
     }
-    start.disabled = !ready || actual !== '14.02';
+    start.disabled = true;
     if (err) {
       setStatus(err.message + ' — Reviens à la page NEXUSHEN et relance la vérification. Si cela persiste, signale le fichier indiqué.', true);
     } else {
-      setStatus(count + ' fichiers vérifiés : tailles et SHA-256 conformes. Aucun lancement effectué.'
-        + (actual === '14.02' ? '' : ' Le lancement reste réservé à la PS4 en 14.02.'), false);
+      setStatus(count + ' fichiers vérifiés : tailles et SHA-256 conformes. Lancement désactivé'
+        + ' — kernel panic constaté sur PS4 14.02.', false);
     }
   }
 
@@ -126,7 +127,7 @@
 
   verify.addEventListener('click', checkFiles, false);
   start.addEventListener('click', function () {
-    if (!ready || busy || actual !== '14.02' || start.disabled) { return; }
+    if (LOCKED || !ready || busy || actual !== '14.02' || start.disabled) { return; }
     var attempt = '';
     try {
       attempt = journalStart('manual-launch');

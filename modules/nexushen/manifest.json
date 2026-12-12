@@ -4,13 +4,13 @@
   "name": "NEXUSHEN",
   "version": "0.5.2",
   "declaredFirmwareTarget": "14.02",
-  "nativePayload": {"status": "built", "entryPoint": "launcher/index.html?v=0.5.2", "file": "launcher/nexushen.bin", "size": 736736, "sha256": "a343db8ee29b2e602945ceb1ed8e13a087fe7290f58aa91cd3f54e3373b8ea31", "compatibilityValidated": false},
+  "nativePayload": {"status": "unstable", "entryPoint": "launcher/index.html?v=0.5.2", "file": "launcher/nexushen.bin", "size": 736736, "sha256": "a343db8ee29b2e602945ceb1ed8e13a087fe7290f58aa91cd3f54e3373b8ea31", "compatibilityValidated": false, "launchDisabled": true, "hardwareResult": "2026-12-12 : kernel panic et erreur memoire sur PS4 14.02"},
   "components": [
     {"id": "workspace", "name": "Dossier de préparation", "status": "implemented", "scope": "Identité, notes, inventaire SHA-256, sauvegarde et restauration JSON locales"},
     {"id": "diagnostics", "name": "Journal navigateur", "status": "integrated", "entryPoint": "../../diagnostics/index.html"},
-    {"id": "native-payload", "name": "Payload HEN", "status": "integrated", "entryPoint": "launcher/index.html", "scope": "HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2, vérification des fichiers et lancement manuel"},
+    {"id": "native-payload", "name": "Payload HEN", "status": "disabled", "entryPoint": "launcher/index.html", "scope": "HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2, vérification des fichiers et lancement manuel"},
     {"id": "native-build", "name": "Compilation native", "status": "done", "scope": "HEN 2.2.0 BETA basé sur Scene-Collective/ps4-hen, commit 8c62f662, SDK ps4-payload-sdk"},
-    {"id": "hardware-tests", "name": "Validation sur console", "status": "not-started", "scope": "Confirmer le comportement de NEXUSHEN sur une PS4 14.02 physique"}
+    {"id": "hardware-tests", "name": "Validation sur console", "status": "failed", "scope": "Confirmer le comportement de NEXUSHEN sur une PS4 14.02 physique"}
   ],
   "data": {"storage": "browser-local", "projectFormat": "nexushen-development-project", "sourceContentStored": false, "sourceFilesExecuted": false, "automaticUpload": false},
   "limits": {"files": 32, "fileBytes": 33554432, "importBytes": 262144}

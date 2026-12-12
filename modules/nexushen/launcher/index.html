@@ -31,26 +31,26 @@
   <section class="hero" aria-labelledby="title">
     <p class="eyebrow">PAYLOAD HEN PERSONNALISÉ</p>
     <h1 id="title">NEXUSHEN<span class="gold-dot">.</span></h1>
-    <p class="subtitle">Vérifie les fichiers, puis lance le HEN depuis ce site.</p>
+    <p class="subtitle">Vérification des fichiers disponible. Lancement désactivé sur PS4 14.02.</p>
     <div class="badges"><span>PS4 14.02</span><span>736 736 octets</span><span>Menu HTTP 8080 → 8084</span></div>
     <p id="device-note">Détection du navigateur…</p>
     <p id="file-status" class="status" role="status" aria-live="polite">Vérification des fichiers en attente…</p>
-    <aside id="nexus-validation-note" class="status" aria-label="État de validation sur console"><strong>Activation non confirmée automatiquement.</strong> La vérification des fichiers, le retour au menu et le message « HEN déjà chargé » ne prouvent pas à eux seuls que le HEN fonctionne. En cas d'erreur, arrête les essais et consigne le résultat constaté dans le <a href="../../../diagnostics/index.html">journal des tentatives</a>.</aside>
+    <aside id="nexus-validation-note" class="status error" role="alert" aria-label="État de validation sur console"><strong>Lancement désactivé.</strong> Le payload NEXUSHEN (HEN 2.2.0 + menu 0.5.2) provoque un kernel panic et des erreurs de mémoire sur PS4 14.02. Le HEN amont n'annonce que le support 5.05 - 12.02 : le portage 14.02 n'a jamais été validé sur console. La vérification des fichiers reste disponible ; aucun lancement n'est possible depuis cette page. Détail consigné dans le <a href="../../../diagnostics/index.html">journal des tentatives</a>.</aside>
     <div class="actions">
-      <button id="launch" type="button" class="primary" disabled>Lancer NEXUSHEN</button>
+      <button id="launch" type="button" class="primary" disabled>Lancement désactivé</button>
       <button id="verify" type="button">Vérifier les fichiers</button>
       <a class="button" href="../../../diagnostics/index.html">Logs</a>
       <a class="button" href="../../../index.html#payloads">Retour à NEXUSHEN</a>
     </div>
-    <noscript><p class="status error">Active JavaScript pour vérifier les fichiers et lancer le HEN.</p></noscript>
+    <noscript><p class="status error">Active JavaScript pour vérifier les fichiers du module.</p></noscript>
   </section>
   <section class="info-grid">
-    <div><h2>Avant de lancer</h2><p>Garde la PS4 connectée à Internet. Redémarre la console pour repartir d'un kernel propre et ne charge pas ce HEN par-dessus GoldHEN. Le payload est prévu pour le firmware 14.02.</p></div>
-    <div><h2>Après le lancement</h2><p>Attends les notifications <strong>HEN 2.2.0 BETA</strong> et <strong>NEXUSHEN 0.5.2</strong>, puis ouvre <code>http://IP_DE_LA_PS4:8080/</code>. Le FTP d'origine reste disponible sur le port 2121.</p></div>
+    <div><h2>Pourquoi c'est fermé</h2><p>Le lancement a été retiré après un essai réel du 12/12/2026 : kernel panic puis erreurs de mémoire sur 14.02. Chaque tentative laisse la console instable. Ne réactive rien ici : la correction se fait dans le payload, pas dans la page.</p></div>
+    <div><h2>À la place</h2><p>Le module GoldHEN du site est inchangé, avec sa propre vérification des fichiers. Si un kernel panic survient, coupe complètement la console et redémarre : ne relance pas le navigateur directement.</p></div>
   </section>
   <footer>
-    <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2.</p>
-    <p>La vérification compare la taille et l'empreinte des fichiers servis par ce site. Elle ne prouve ni la provenance ni la compatibilité avec une console donnée. Aucun test sur console physique n'a été effectué dans cet environnement.</p>
+    <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2. Lancement désactivé le 12/12/2026.</p>
+    <p>La vérification compare la taille et l'empreinte des fichiers servis par ce site. Elle ne prouve ni la provenance ni la compatibilité avec une console donnée. Un essai sur PS4 14.02 a échoué le 12/12/2026 (kernel panic, erreur mémoire).</p>
     <p id="controller-status"></p>
   </footer>
 </main>

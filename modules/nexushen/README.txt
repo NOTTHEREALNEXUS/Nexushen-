@@ -1,23 +1,28 @@
 NEXUSHEN 0.5.2 - HEN 2.2.0 BETA
 
-Le payload HEN personnalisé est hébergé dans ce module :
+Le payload HEN personnalisé est hébergé dans ce module, mais son lancement
+est désactivé :
 - launcher/nexushen.bin : HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2 ;
-- launcher/index.html : vérification des fichiers puis lancement manuel ;
-- launcher/run.html : page de chargement, réservée à la PS4 en 14.02.
+- launcher/index.html : vérification des fichiers, sans lancement ;
+- launcher/run.html : page de chargement, refusée par la porte de lancement.
+
+Essai du 12/12/2026 sur PS4 14.02 : kernel panic et erreurs de mémoire.
+Le HEN 2.2.0 amont n'annonce que le support 5.05 - 12.02 ; le support 14.02
+n'a jamais été validé sur console. Ne pas réactiver le lancement avant un
+correctif du payload.
 
 Le module conserve aussi le dossier de préparation d'origine : identité,
 notes de développement et inventaire local avec empreintes SHA-256, export et
 restauration JSON, séparés des réglages et sauvegardes Guardian.
 
-Le payload est prévu pour le firmware 14.02. Il est chargé par la chaîne
-afterglow du site après application du correctif kernel 14.02, puis démarré
-comme thread. Le menu HTTP écoute sur le premier port libre entre 8080 et 8084 ;
-le FTP d'origine reste sur 2121.
+Le payload était prévu pour le firmware 14.02, chargé par la chaîne afterglow
+après application du correctif kernel 14.02 puis démarré comme thread. C'est
+l'installation du kpayload en ring 0 qui échoue sur 14.02. Le menu HTTP devait
+écouter entre 8080 et 8084 et le FTP sur 2121.
 
-Limite honnête : aucun test sur console physique n'a été effectué dans cet
-environnement. La vérification des fichiers compare taille et SHA-256 ; elle
+Limite honnête : la vérification des fichiers compare taille et SHA-256 ; elle
 ne prouve ni la provenance, ni la sûreté, ni la compatibilité avec une console
-donnée.
+donnée. Un essai réel a eu lieu le 12/12/2026 et a échoué.
 
 Fichiers :
 - manifest.json : état et périmètre du projet ;
