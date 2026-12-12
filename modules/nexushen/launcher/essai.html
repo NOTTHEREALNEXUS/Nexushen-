@@ -22,7 +22,18 @@
     footer{border-color:#5c3630;color:#d9b6ad}
     code{color:#ffd9cb}
     ol.steps{padding-left:22px;line-height:1.75}
-    button:focus,a:focus{outline:3px solid #ffb4a0;outline-offset:3px}
+    button:focus,a:focus,input:focus{outline:3px solid #ffb4a0;outline-offset:3px}
+    fieldset.variants{border:1px solid #5c3630;border-radius:10px;padding:10px 14px;margin:0 0 12px;background:#1b1012}
+    fieldset.variants legend{padding:0 6px;color:#ffb4a0}
+    .variant{display:block;margin:10px 0;padding:10px 12px;border:1px solid #5c3630;border-radius:8px;background:#241417}
+    .variant input{margin-right:10px;transform:scale(1.3)}
+    .variant b{color:#ffd0c2}
+    .variant small{display:block;margin:4px 0 0 30px;color:#d9b6ad;line-height:1.45}
+    .variant.selected{border-color:#ff8a6b;background:#2a1512}
+    .variant input:disabled+span{opacity:.6}
+    table.variants{width:100%;border-collapse:collapse;font-size:.95em}
+    table.variants th,table.variants td{border-bottom:1px solid #5c3630;padding:6px 8px;text-align:left;vertical-align:top}
+    table.variants th{color:#ffb4a0;font-weight:600}
   </style>
 </head>
 <body>
@@ -32,16 +43,16 @@
   <section class="hero" aria-labelledby="title">
     <p class="eyebrow">ESSAI CONTRÔLÉ — PS4 14.02</p>
     <h1 id="title">Poste d'essai<span class="gold-dot">.</span></h1>
-    <p class="subtitle">Le lancement public est désactivé. Cette page le rouvre pour un seul essai à la fois, avec vérification des 14 fichiers.</p>
+    <p class="subtitle">Le lancement public est désactivé. Cette page le rouvre pour un seul essai à la fois, avec vérification de la chaîne et du payload choisi.</p>
 
-    <p class="status warn" role="alert"><strong>Risque réel.</strong> Sur PS4 14.02, ce payload a provoqué un kernel panic et des erreurs de mémoire. Un essai par redémarrage complet : après un panic, coupe l'alimentation, ne relance pas le navigateur. La console peut rester instable.</p>
+    <p class="status warn" role="alert"><strong>Risque réel.</strong> Sur PS4 14.02, la version d'origine a provoqué un kernel panic. Un essai par redémarrage complet : après un panic, coupe l'alimentation, ne relance pas le navigateur. La console peut rester instable.</p>
 
     <p id="device-note">Détection du navigateur…</p>
     <p id="file-status" class="status" role="status" aria-live="polite">Vérification des fichiers en attente…</p>
 
     <div class="actions">
-      <button id="verify" type="button">Vérifier les fichiers</button>
-      <button id="launch" type="button" class="danger" disabled>Lancer l'essai</button>
+      <button id="verify" type="button">1. Vérifier la chaîne</button>
+      <button id="launch" type="button" class="danger" disabled>3. Lancer l'essai</button>
       <a class="button" href="index.html?v=0.5.2">Retour à la fiche</a>
       <a class="button" href="../../../diagnostics/index.html">Logs</a>
     </div>
@@ -49,18 +60,41 @@
 
   <section class="info-grid">
     <div>
+      <h2>2. Choisir un payload</h2>
+      <fieldset class="variants" id="variants" disabled>
+        <legend>Quatre variantes</legend>
+        <p class="muted" id="variants-note">La liste se charge avec la vérification.</p>
+      </fieldset>
+      <p class="muted">Chaque fichier est vérifié par taille et SHA-256 juste avant le lancement. Une variante ne change que la configuration lue par le payload : rien d'autre dans la chaîne n'est modifié.</p>
+    </div>
+    <div>
+      <h2>Ce que chaque variante coupe</h2>
+      <table class="variants">
+        <thead><tr><th>Variante</th><th>Coupé</th><th>Hypothèse</th></tr></thead>
+        <tbody>
+          <tr><td><b>V1</b></td><td>plugins, écriture des PRX</td><td>le menu NEXUSHEN ou <code>plugin_nexushen.prx</code></td></tr>
+          <tr><td><b>V2</b></td><td>correctifs d'exploit</td><td>le double patch par-dessus <code>patches/1402.bin</code></td></tr>
+          <tr><td><b>V3</b></td><td>plugins + correctifs d'exploit</td><td>les deux hypothèses cumulées</td></tr>
+          <tr><td><b>V4</b></td><td>exploit, mmap, ASLR, plugins</td><td>l'installation du kpayload ou les offsets 14.02</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div>
       <h2>Avant de lancer</h2>
       <ol class="steps">
-        <li>Clé USB en FAT32, avec un seul fichier <code>hen.ini</code> à la racine.</li>
         <li>Redémarre complètement la PS4 (pas de veille).</li>
-        <li>Ouvre cette page dans le navigateur de la PS4 et vérifie les fichiers.</li>
-        <li>Lance, puis note la dernière notification affichée avant le problème.</li>
+        <li>Ouvre cette page dans le navigateur de la PS4.</li>
+        <li>Vérifie la chaîne, choisis une variante, lance.</li>
+        <li>Note la dernière notification affichée avant le problème, mot pour mot.</li>
       </ol>
     </div>
     <div>
-      <h2>Ce que la page ne fait pas</h2>
-      <p>Elle ne modifie pas le payload et ne contourne pas la vérification : elle arme simplement une intention de lancement, comme le faisait le bouton public. Le reste de la chaîne est identique.</p>
-      <p class="muted">Payload : <code>nexushen.bin</code>, 736 736 octets. Empreinte vérifiée avant chaque essai.</p>
+      <h2>Comment la variante s'applique</h2>
+      <p>Chaque payload embarque sa propre configuration et un numéro de version. S'il trouve un <code>hen.ini</code> plus ancien, sur la clé USB ou dans <code>/data/hen</code>, il le remplace par le sien et le relit aussitôt : le réglage s'applique dès le premier essai, sans manipulation de fichier.</p>
+      <p class="muted">Payload d'origine : <code>nexushen.bin</code>, 736 736 octets, laissé intact sur le site pour référence.</p>
     </div>
   </section>
 
@@ -77,12 +111,14 @@
   var doc = win.document, C = win.NexusCore, G = win.NexusHenGate;
   var verify = doc.getElementById('verify'), launch = doc.getElementById('launch');
   var status = doc.getElementById('file-status'), note = doc.getElementById('device-note');
+  var box = doc.getElementById('variants'), boxNote = doc.getElementById('variants-note');
   var actual = G && typeof G.firmware === 'function' ? G.firmware(win.navigator.userAgent) : '';
-  var ready = false, busy = false, generation = 0, total = 0;
+  var filesOk = false, busy = false, generation = 0, total = 0;
+  var variants = [], chosen = null, verifiedFile = '';
 
   if (note) {
     note.textContent = actual === '14.02'
-      ? 'PS4 14.02 détectée. Vérifie les fichiers, puis lance un essai.'
+      ? 'PS4 14.02 détectée. Vérifie la chaîne, choisis une variante, lance un essai.'
       : (actual ? 'Firmware détecté : ' + actual + '. Le lancement d’essai est réservé à la 14.02.'
         : 'Consultation hors PS4 : la vérification fonctionne, le lancement non.');
   }
@@ -106,9 +142,52 @@
     xhr.send(null);
   }
 
+  function syncLaunch() {
+    launch.disabled = !(filesOk && chosen && actual === '14.02') || busy;
+  }
+
+  function buildVariants(list) {
+    while (box.firstChild) { box.removeChild(box.firstChild); }
+    var legend = doc.createElement('legend');
+    legend.textContent = 'Quatre variantes';
+    box.appendChild(legend);
+    variants = list;
+    for (var i = 0; i < list.length; i++) {
+      (function (item, index) {
+        var label = doc.createElement('label');
+        label.className = 'variant';
+        label.setAttribute('for', 'v-' + item.id);
+        var input = doc.createElement('input');
+        input.type = 'radio'; input.name = 'variant'; input.id = 'v-' + item.id;
+        input.value = item.file; input.disabled = true;
+        input.addEventListener('change', function () {
+          chosen = item; verifiedFile = ''; boxNote.textContent = item.note;
+          var nodes = box.getElementsByClassName('variant');
+          for (var k = 0; k < nodes.length; k++) { nodes[k].className = 'variant'; }
+          label.className = 'variant selected';
+          syncLaunch();
+        }, false);
+        var title = doc.createElement('b');
+        title.textContent = item.label;
+        var small = doc.createElement('small');
+        small.textContent = item.note;
+        label.appendChild(input); label.appendChild(title); label.appendChild(small);
+        box.appendChild(label);
+      }(list[i], i));
+    }
+    boxNote.textContent = 'Chaîne vérifiée : choisis une variante.';
+    box.disabled = false;
+  }
+
+  function enableRadios() {
+    var inputs = box.getElementsByTagName('input');
+    for (var i = 0; i < inputs.length; i++) { inputs[i].disabled = false; }
+  }
+
   function check() {
     if (busy) { return; }
-    busy = true; ready = false; launch.disabled = true; verify.disabled = true;
+    busy = true; filesOk = false; chosen = null; launch.disabled = true; verify.disabled = true;
+    box.disabled = true;
     var job = ++generation;
     if (!C || !G || !win.XMLHttpRequest || !win.Uint8Array) {
       setStatus('Vérification indisponible dans ce navigateur.', 'error'); busy = false; verify.disabled = false; return;
@@ -122,6 +201,7 @@
         manifest = JSON.parse(raw);
         if (manifest.format !== 'nexushen-local-hen-assets' || manifest.firmware !== '14.02'
             || !Array.isArray(manifest.files) || !manifest.files.length) { throw new Error('Liste invalide'); }
+        if (!Array.isArray(manifest.variants) || !manifest.variants.length) { throw new Error('Variantes absentes'); }
       } catch (e) { setStatus('Liste des fichiers invalide.', 'error'); busy = false; verify.disabled = false; return; }
 
       total = manifest.files.length;
@@ -129,10 +209,11 @@
       function next() {
         if (job !== generation) { return; }
         if (i === total) {
-          ready = true; busy = false; verify.disabled = false;
-          launch.disabled = actual !== '14.02';
+          filesOk = true; busy = false; verify.disabled = false;
+          buildVariants(manifest.variants); enableRadios();
           setStatus(total + ' fichiers vérifiés : tailles et SHA-256 conformes.'
-            + (actual === '14.02' ? ' Essai possible.' : ' Le lancement reste réservé à la PS4 14.02.'), '');
+            + (actual === '14.02' ? ' Chaîne prête, choisis une variante.' : ' Le lancement reste réservé à la PS4 14.02.'), '');
+          syncLaunch();
           return;
         }
         var item = manifest.files[i];
@@ -154,28 +235,39 @@
     });
   }
 
-  verify.addEventListener('click', check, false);
-  launch.addEventListener('click', function () {
-    if (!ready || busy || actual !== '14.02' || launch.disabled) { return; }
+  function arm(file, variant) {
     var attempt = 'essai-' + new Date().getTime();
     try {
       win.sessionStorage.setItem(G.armKey, JSON.stringify({
-        version: 1, firmware: actual, createdAt: new Date().getTime(), attemptId: attempt, test: true
+        version: 1, firmware: actual, createdAt: new Date().getTime(), attemptId: attempt,
+        test: true, payload: file, variant: variant
       }));
     } catch (e) {
       setStatus('Le navigateur refuse le stockage de session : ' + e.message, 'error');
       return;
     }
-    if (win.NexusJournal) {
-      try {
-        win.NexusJournal.start({module: 'nexushen', version: '0.5.2-essai', firmware: actual,
-          userAgent: win.navigator.userAgent, source: 'essai', attemptId: attempt});
-        win.NexusJournal.record(attempt, 'launch_requested', 'Essai contrôlé demandé', 'Page essai.html, 14 fichiers vérifiés.');
-      } catch (ignore) {}
-    }
     launch.disabled = true;
-    setStatus('Ouverture de la page de chargement.', '');
-    win.location.assign('run.html' + G.query);
+    setStatus('Ouverture de la page de chargement avec ' + file + '.', '');
+    win.location.assign('run.html' + G.queryFor(file));
+  }
+
+  verify.addEventListener('click', check, false);
+
+  launch.addEventListener('click', function () {
+    if (!filesOk || busy || actual !== '14.02' || launch.disabled || !chosen) { return; }
+    if (verifiedFile === chosen.file) { arm(chosen.file, chosen.id); return; }
+    busy = true; launch.disabled = true;
+    setStatus('Vérification du payload ' + chosen.file + '.', '');
+    get(chosen.file, true, function (err, buffer) {
+      if (err) { setStatus(err, 'error'); busy = false; syncLaunch(); return; }
+      var bytes = new win.Uint8Array(buffer);
+      if (bytes.length !== chosen.size || C.sha256(bytes) !== chosen.sha256) {
+        setStatus('Payload différent de la référence : ' + chosen.file + '. Essai refusé.', 'error');
+        busy = false; syncLaunch(); return;
+      }
+      verifiedFile = chosen.file; busy = false;
+      arm(chosen.file, chosen.id);
+    });
   }, false);
 
   win.addEventListener('pagehide', function () { generation++; }, false);

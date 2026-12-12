@@ -47,10 +47,10 @@
   </section>
   <section class="info-grid">
     <div><h2>Pourquoi c'est fermé</h2><p>Le lancement a été retiré après un essai réel du 12/12/2026 : kernel panic puis erreurs de mémoire sur 14.02. Chaque tentative laisse la console instable. La correction se fait dans le payload, pas dans la page.</p><p><a href="essai.html?v=0.5.2">Poste d'essai</a> : rouvre le lancement pour un seul essai à la fois, avec les mêmes vérifications. À utiliser seulement si tu acceptes le risque de panic.</p></div>
-    <div><h2>Comment chercher la panne</h2><p>Le poste d'essai se combine avec un <code>hen.ini</code> sur clé USB pour désactiver une couche à la fois (<code>enable_plugins</code>, <code>exploit_fixes</code>, <code>mmap_patches</code>). Un redémarrage complet par essai. Si un kernel panic survient, coupe l'alimentation : ne relance pas le navigateur directement.</p></div>
+    <div><h2>Comment chercher la panne</h2><p>Le poste d'essai propose quatre payloads préparés (V1 à V4) qui coupent une couche du HEN à la fois : plugins et écriture des PRX, correctifs d'exploit, mmap, ASLR. Chacun embarque sa configuration et remplace au premier essai l'ancien <code>hen.ini</code> de la console : aucune clé USB n'est nécessaire. Un redémarrage complet par essai. Si un kernel panic survient, coupe l'alimentation : ne relance pas le navigateur directement.</p></div>
   </section>
   <footer>
-    <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2. Lancement désactivé le 12/12/2026.</p>
+    <p>Payload : <code>nexushen.bin</code>, 736 736 octets, SHA-256 <code>a343db8e…ea31</code>. Base HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2. Variantes d'essai <code>nexushen-v1.bin</code> à <code>nexushen-v4.bin</code>, même chaîne, configuration différente, empreinte vérifiée avant chaque tentative. Lancement désactivé le 12/12/2026.</p>
     <p>La vérification compare la taille et l'empreinte des fichiers servis par ce site. Elle ne prouve ni la provenance ni la compatibilité avec une console donnée. Un essai sur PS4 14.02 a échoué le 12/12/2026 (kernel panic, erreur mémoire).</p>
     <p id="controller-status"></p>
   </footer>

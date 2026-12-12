@@ -19,8 +19,8 @@
     },
     {
       "path": "gate.js",
-      "size": 2723,
-      "sha256": "e44b8317e1648d3cd31ba74c7c4d875c8fda73eeb6f2d56d447a9cf91351a1c6"
+      "size": 3138,
+      "sha256": "00a30535c475e9b70e9aeb335fed192a1b66e460c12f58eeabb6a2e4211e05a4"
     },
     {
       "path": "journal.js",
@@ -71,6 +71,40 @@
       "path": "slopkit/patches/1402.bin",
       "size": 641,
       "sha256": "df2145f21ecb8322fd2b062f7f0b8cacca75c96205bc34d96f2d7198bfce9cd3"
+    }
+  ],
+  "variants": [
+    {
+      "id": "v1",
+      "file": "nexushen-v1.bin",
+      "label": "V1 — plugins coupés",
+      "note": "Aucun PRX écrit ni chargé : le menu NEXUSHEN ne démarrera pas. Si le panic disparaît, l'intégration du menu est en cause.",
+      "size": 736736,
+      "sha256": "3154fa5308cdd155881787722694df7685b72fb8b4d727885d4ce341bd98c852"
+    },
+    {
+      "id": "v2",
+      "file": "nexushen-v2.bin",
+      "label": "V2 — correctifs d'exploit coupés",
+      "note": "La HEN ne réapplique plus ses correctifs par-dessus le kernel déjà préparé par le site. Si le panic disparaît, le double patch est en cause.",
+      "size": 736736,
+      "sha256": "785b56f9afd630daf5918be1e84bc3238aded2c64ddb51f2e6c033de1421e482"
+    },
+    {
+      "id": "v3",
+      "file": "nexushen-v3.bin",
+      "label": "V3 — plugins + correctifs",
+      "note": "Cumul de V1 et V2, si les deux hypothèses doivent être écartées ensemble.",
+      "size": 736736,
+      "sha256": "1ff16b7bea6cec923cfcfe92374e038aa2b9e6a15a09513c7faef90ddd670d39"
+    },
+    {
+      "id": "v4",
+      "file": "nexushen-v4.bin",
+      "label": "V4 — tout coupé",
+      "note": "Il ne reste que le jailbreak et l'installation du kpayload. Si même là ça panique, la cause est dans install_payload ou les offsets 14.02.",
+      "size": 736736,
+      "sha256": "3d660b29724e928529c18d261e068f3d89638a01f9e03218f7ee34477e359280"
     }
   ]
 }

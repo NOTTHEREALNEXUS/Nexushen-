@@ -14,16 +14,16 @@
     <h1 id="title">NEXUSHEN<span class="gold-dot">.</span></h1>
     <p class="subtitle">HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2.</p>
     <div class="badges"><span>Firmware cible : 14.02</span><span>Payload : 736 736 octets</span></div>
-    <p>Le payload est hébergé dans ce site et vérifié par empreinte. Le lancement est désactivé depuis le 12/12/2026 : sur PS4 14.02, il provoque un kernel panic et des erreurs de mémoire. La base HEN 2.2.0 n'est validée par son éditeur que de 5.05 à 12.02.</p>
-    <div class="actions"><span class="button primary" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Lancement désactivé</span><a class="button" href="launcher/index.html?v=0.5.2">Fiche du payload</a><a class="button" href="../../diagnostics/index.html">Logs et retours de test</a><a class="button" href="../goldhen/g2all/index.html?v=0.4.3-2">Ouvrir GoldHEN</a><a class="button" href="../../index.html">Retour à NEXUSHEN</a></div>
+    <p>Le payload est hébergé dans ce site et vérifié par empreinte. Le lancement public est désactivé depuis le 12/12/2026 : sur PS4 14.02, la version d'origine provoque un kernel panic et des erreurs de mémoire. La base HEN 2.2.0 n'est validée par son éditeur que de 5.05 à 12.02. Quatre payloads préparés (V1 à V4) coupent une couche à la fois et se testent depuis le poste d'essai, avec vérification avant chaque tentative.</p>
+    <div class="actions"><span class="button primary" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Lancement désactivé</span><a class="button" href="launcher/essai.html?v=0.5.2">Poste d'essai (V1 à V4)</a><a class="button" href="launcher/index.html?v=0.5.2">Fiche du payload</a><a class="button" href="../../diagnostics/index.html">Logs et retours de test</a><a class="button" href="../goldhen/g2all/index.html?v=0.4.3-2">Ouvrir GoldHEN</a><a class="button" href="../../index.html">Retour à NEXUSHEN</a></div>
   </section>
 
   <section class="project-section" aria-labelledby="progress-title">
     <p class="eyebrow">ÉTAT DU PROJET</p><h2 id="progress-title">Une base claire pour avancer</h2>
     <ol class="milestones">
       <li><span class="phase done">DISPONIBLE</span><h3>Dossier de préparation</h3><p>Inventaire local, empreintes SHA-256, notes et sauvegarde du projet.</p></li>
-      <li><span class="phase planned">INSTABLE</span><h3>Payload HEN</h3><p>HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2 : hébergé et vérifié, mais instable en 14.02. Lancement retiré.</p></li>
-      <li><span class="phase planned">ÉCHEC</span><h3>Validation sur console</h3><p>Essai du 12/12/2026 sur PS4 14.02 : kernel panic et erreur mémoire. Le payload doit être corrigé côté source avant toute nouvelle tentative.</p></li>
+      <li><span class="phase planned">INSTABLE</span><h3>Payload HEN</h3><p>HEN 2.2.0 BETA + menu NEXUSHEN 0.5.2 : hébergé et vérifié, instable en 14.02. Quatre variantes d'essai (V1 à V4) sont prêtes, chacune avec sa configuration embarquée.</p></li>
+      <li><span class="phase planned">ÉCHEC</span><h3>Validation sur console</h3><p>Essai du 12/12/2026 sur PS4 14.02 : kernel panic et erreur mémoire. Il faut identifier la couche fautive avec les variantes avant de corriger la source.</p></li>
     </ol>
     <p class="muted">Les retours positifs du module GoldHEN ne valident pas le comportement de NEXUSHEN sur console.</p>
   </section>
