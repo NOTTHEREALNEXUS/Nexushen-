@@ -14,7 +14,9 @@ n'a jamais été validé sur console. Ne pas réactiver le bouton public avant
 d'avoir identifié la couche fautive.
 
 Le poste d'essai (launcher/essai.html) rouvre le lancement pour un essai à la
-fois, avec les mêmes vérifications. Il arme une intention marquée test:true,
+fois, avec les mêmes vérifications. La vérification part au chargement de la
+page ; dès qu'elle réussit, V1 est présélectionnée et le bouton de lancement
+s'active sans clic supplémentaire. Il arme une intention marquée test:true,
 acceptée par gate.js uniquement si le référent est essai.html, et seulement
 pour un des payloads de sa liste. Le garde de slopkit/jb.js accepte cette page
 au même titre que index.html. C'est le seul chemin ouvert : le bouton public
